@@ -9,8 +9,8 @@ sudo ./onestep.sh
 ./twostep.sh
 ```
 
-## !! Use only [CachyOS](https://cachyos.org/download/) or other Arch-based !!
-## Also thanks fot support @iromenero
+## !! Use [CachyOS](https://cachyos.org/download/) or other Arch-based !!
+## Also thanks fot support @litebiter
 
 # How to use Fastfetch
 `fastfetch --config ~/.config/fastfetch/fastfetch.jsonc`
