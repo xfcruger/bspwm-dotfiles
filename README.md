@@ -1,5 +1,5 @@
 # bspwm-dotfiles
-## For install my dotfiles and stuff type this in your terminal:
+## To install this dotfiles and stuff type this in your terminal:
  ```bash
 git clone https://github.com/xfcruger/bspwm-dotfiles.git 
 cd bspwm-dotfiles
