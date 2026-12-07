@@ -1,7 +1,7 @@
 # bspwm-dotfiles
 ## For install my dotfiles and stuff type this in your terminal:
  ```bash
-git clone https://github.com/auxmeet/bspwm-dotfiles.git 
+git clone https://github.com/xfcruger/bspwm-dotfiles.git 
 cd bspwm-dotfiles
 chmod +x onestep.sh
 chmod +x twostep.sh
@@ -10,20 +10,20 @@ sudo ./onestep.sh
 ```
 
 ## !! Use [CachyOS](https://cachyos.org/download/) or other Arch-based !!
-## Also thanks fot support @litebiter
+## Also thanks for support @litebiter
 
 # How to use Fastfetch
 `fastfetch --config ~/.config/fastfetch/fastfetch.jsonc`
 
 # Keybinds
 ## Applications
-- `Super + Return` or `Super + (Enter)`: Open Kitty terminal emulator.
-- `Super + D`: Open Rofi application launcher menu.
-- `Super + T`: Open Thunar (XFCE) file manager.
-- `Super + H`: Opens the Helium web browser.
+- `Super + Return`: Open Kitty.
+- `Super + D`: Open Rofi.
+- `Super + T`: Open Thunar.
+- `Super + H`: Opens Helium.
 
 ## Window Management
-- `Super + Q`: Closes the currently focused window (node).
+- `Super + Q`:Close focused window.
 - `Super + {T, F, S}`: Changes the window state (Tiled, Fullscreen, or Floating).
 
 ## Focus & Navigation
