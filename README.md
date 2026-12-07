@@ -5,14 +5,14 @@
 To install these dotfiles and required packages, run the following commands in your terminal:
 
 ```bash
-git clone https://github.com/xfcruger/bspwm-dotfiles.git
+git clone https://github.com
 cd bspwm-dotfiles
 chmod +x onestep.sh twostep.sh
 sudo ./onestep.sh
 ./twostep.sh
 ```
 
-> **Note:** Intended for [CachyOS](https://cachyos.org/download/) or other Arch-based distributions.
+> **Note:** Intended for [CachyOS](https://cachyos.org) or other Arch-based distributions.
 > 
 > Special thanks to **@litebiter** for support.
 
@@ -34,7 +34,7 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 - `Super + Return` — Open Kitty (terminal)
 - `Super + D` — Open Rofi (application launcher)
 - `Super + T` — Open Thunar (file manager)
-- `Super + H` — Open Helium
+- `Super + H` — Open Helium (browser)
 
 ## Window Management
 - `Super + Q` — Close focused window
