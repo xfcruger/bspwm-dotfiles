@@ -28,17 +28,17 @@ super + p
 
 # audio
 XF86AudioRaiseVolume
-    wpctl set-volume -l 10.0 @DEFAULT_AUDIO_SINK@ 5%+
+    wpctl set-volume -l 10.0 @DEFAULT_AUDIO_SINK@ 10%+
 XF86AudioLowerVolume
-    wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-
+    wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-
 XF86AudioMute
     wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 
 # screenshot
 super + shift + d
-    maim /tmp/tempsc.png && xclip -selection clipboard -t image/png -in /tmp/tempsc.png && rm /tmp/tempsc.png &
+    maim /tmp/tempsc.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
 super + shift + s
-    maim -o -s /tmp/tempsc.png && xclip -selection clipboard -t image/png -in /tmp/tempsc.png && rm /tmp/tempsc.png &
+    maim -o -s /tmp/tempsc.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
 
 # focus
 super + {Left,Down,Up,Right}
