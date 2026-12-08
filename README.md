@@ -8,7 +8,7 @@ To install these dotfiles and required packages, run the following commands in y
 git clone https://github.com/xfcruger/bspwm-dotfiles
 cd bspwm-dotfiles
 chmod +x onestep.sh twostep.sh
-sudo ./onestep.sh
+./onestep.sh
 ./twostep.sh
 ```
 
