@@ -49,8 +49,8 @@ fastfetch --config ~/.config/fastfetch/fastfetch.jsonc
 ## System & Media
 - `Super + R` — Reload `bspwm` configuration and restart `sxhkd`
 - `Super + P` — Quit the `bspwm` session
-- `XF86AudioRaiseVolume` or `Fn + F3` — Increase volume by 5% (WirePlumber)
-- `XF86AudioLowerVolume` or `Fn + F2` — Decrease volume by 5%
+- `XF86AudioRaiseVolume` or `Fn + F3` — Increase volume by 10%
+- `XF86AudioLowerVolume` or `Fn + F2` — Decrease volume by 10%
 - `XF86AudioMute` or `Fn + F4` — Mute/unmute default audio device
 
 ## Screenshots
