@@ -23,22 +23,22 @@ super + h
     helium-browser
 
 # quit
-super + p
+super + shift + e
     bspc quit
 
 # audio
 XF86AudioRaiseVolume
-    wpctl set-volume -l 10.0 @DEFAULT_AUDIO_SINK@ 10%+
+    wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+
 XF86AudioLowerVolume
-    wpctl set-volume @DEFAULT_AUDIO_SINK@ 10%-
+    wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%-
 XF86AudioMute
     wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle
 
 # screenshot
 super + shift + d
-    maim /tmp/screenshot.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
+    maim | xclip -selection clipboard -t image/png
 super + shift + s
-    maim -o -s /tmp/screenshot.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
+    maim -o -s | xclip -selection clipboard -t image/png
 
 # focus
 super + {Left,Down,Up,Right}
@@ -50,10 +50,10 @@ super + shift + {Left,Down,Up,Right}
 
 # workspaces
 super + {1-9,0}
-    bspc desktop -f {1-9,10}
+    bspc desktop -f '^{1-9,10}'
 
 super + shift + {1-9,0}
-    bspc node -d {1-9,10}
+    bspc node -d '^{1-9,10}'
 
 super + {t,f,s}
     bspc node -t {tiled,fullscreen,floating}
