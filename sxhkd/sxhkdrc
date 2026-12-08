@@ -36,9 +36,9 @@ XF86AudioMute
 
 # screenshot
 super + shift + d
-    maim /tmp/tempsc.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
+    maim /tmp/screenshot.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
 super + shift + s
-    maim -o -s /tmp/tempsc.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
+    maim -o -s /tmp/screenshot.png && xclip -selection clipboard -t image/png -in /tmp/screenshot.png && rm /tmp/screenshot.png &
 
 # focus
 super + {Left,Down,Up,Right}
