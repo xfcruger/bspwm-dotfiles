@@ -60,7 +60,7 @@ else
         echo "Installing paru from git..."
         sudo pacman -S --needed --noconfirm base-devel git
         rm -rf "$SCRIPT_DIR/paru"
-        git clone https://aur.archlinux.org/paru.git "$SCRIPT_DIR/paru"
+        git clone https://archlinux.org "$SCRIPT_DIR/paru"
         (cd "$SCRIPT_DIR/paru" && makepkg -si)
         rm -rf "$SCRIPT_DIR/paru"
     elif [[ "$ans" == "p" ]]; then
@@ -111,4 +111,9 @@ echo "Set +x permissions..."
 chmod -v +x "$HOME/.config/bspwm/bspwmrc"
 chmod -v +x "$HOME/.config/sxhkd/sxhkdrc"
 chmod -v +x "$HOME/.config/polybar/launch.sh"
+
+# Enable ly
+echo "Enable ly..."
+sudo systemctl enable --now ly@tty2.service
+
 echo "✓ All set!"
