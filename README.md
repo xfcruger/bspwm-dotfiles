@@ -7,9 +7,8 @@ To install these dotfiles and required packages, run the following commands in y
 ```bash
 git clone https://github.com/xfcruger/bspwm-dotfiles.git
 cd bspwm-dotfiles
-chmod +x onestep.sh twostep.sh
-./onestep.sh
-./twostep.sh
+chmod +x install.sh
+./install.sh
 ```
 
 > **Note:** Intended for [CachyOS](https://cachyos.org) or other Arch-based distributions.
