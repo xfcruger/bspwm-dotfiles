@@ -1,4 +1,5 @@
 #!/bin/bash
+set -euo pipefail
 
 # Pacman Packages
 PACKAGESPACMAN=(
@@ -23,17 +24,16 @@ PACKAGESPACMAN=(
 )
 
 # Pacman Update
-echo -e "Update pacman..."
-pacman -Syu --noconfirm --needed > /dev/null 2>&1
+echo "Update pacman..."
+sudo pacman -Syu --noconfirm
 
 # Pacman Install
-echo -e "Installing utilities..."
+echo "Installing utilities..."
 for package in "${PACKAGESPACMAN[@]}"; do
     echo "Installing $package..."
-    sudo pacman -S "$package" --noconfirm --needed > /dev/null 2>&1
-    if [ $? -eq 0 ]; then
-        echo -e "✓ $package installed"
+    if sudo pacman -S --noconfirm --needed "$package"; then
+        echo "✓ $package installed"
     else
-        echo -e "✗ Error while installing $package"
+        echo "✗ Error while installing $package"
     fi
 done
