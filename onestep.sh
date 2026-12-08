@@ -1,7 +1,8 @@
 #!/bin/bash
 set -euo pipefail
 
-# Pacman Packages
+SCRIPT_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
+
 PACKAGESPACMAN=(
     "bspwm"
     "sxhkd"
@@ -11,6 +12,9 @@ PACKAGESPACMAN=(
     "polybar"
     "dunst"
     "kitty"
+    "thunar"
+    "fish"
+    "ttf-jetbrains-mono-nerd"
     "maim"
     "feh"
     "xclip"
@@ -21,6 +25,11 @@ PACKAGESPACMAN=(
     "xorg-server"
     "base-devel"
     "ly"
+)
+
+PACKAGESPARU=(
+    "picom-ftlabs-git"
+    "helium-browser-bin"
 )
 
 # Pacman Update
@@ -37,3 +46,69 @@ for package in "${PACKAGESPACMAN[@]}"; do
         echo "✗ Error while installing $package"
     fi
 done
+
+# Paru Install
+if command -v paru >/dev/null 2>&1; then
+    echo "✓ paru already installed"
+else
+    echo "Paru helper needed"
+    echo "Install from git or pacman"
+    echo "p = pacman g = git"
+    read -r -p "Continue? (p/g): " ans
+
+    if [[ "$ans" == "g" ]]; then
+        echo "Installing paru from git..."
+        sudo pacman -S --needed --noconfirm base-devel git
+        rm -rf "$SCRIPT_DIR/paru"
+        git clone https://archlinux.org "$SCRIPT_DIR/paru"
+        (cd "$SCRIPT_DIR/paru" && makepkg -si)
+        rm -rf "$SCRIPT_DIR/paru"
+    elif [[ "$ans" == "p" ]]; then
+        echo "Installing paru from pacman..."
+        sudo pacman -S --noconfirm --needed paru
+    else
+        echo "Invalid option: $ans"
+        exit 1
+    fi
+fi
+
+# Paru Packages
+echo "Install picom-ftlabs-git and helium-browser-bin"
+for package in "${PACKAGESPARU[@]}"; do
+    echo "Installing $package..."
+    if paru -S --noconfirm --needed "$package"; then
+        echo "✓ $package installed"
+    else
+        echo "✗ Error while installing $package"
+    fi
+done
+
+# Copy wallpaper
+echo "Copy wallpaper.."
+mkdir -p "$HOME/.wallpapers/"
+cp -v "$SCRIPT_DIR/wall.jpg" "$HOME/.wallpapers/"
+
+# Copy fish config
+echo "Copy fish config..."
+sudo cp -r -v "$SCRIPT_DIR/cachyos-fish-config" /usr/share/
+
+# Copy dotfiles
+echo "Copy dotfiles..."
+mkdir -p "$HOME/.config/"
+cp -r -v \
+    "$SCRIPT_DIR/bspwm" \
+    "$SCRIPT_DIR/dunst" \
+    "$SCRIPT_DIR/kitty" \
+    "$SCRIPT_DIR/picom" \
+    "$SCRIPT_DIR/polybar" \
+    "$SCRIPT_DIR/rofi" \
+    "$SCRIPT_DIR/sxhkd" \
+    "$SCRIPT_DIR/fastfetch" \
+    "$HOME/.config/"
+
+# Set permissions
+echo "Set +x permissions..."
+chmod -v +x "$HOME/.config/bspwm/bspwmrc"
+chmod -v +x "$HOME/.config/sxhkd/sxhkdrc"
+chmod -v +x "$HOME/.config/polybar/launch.sh"
+echo "✓ All set!"
