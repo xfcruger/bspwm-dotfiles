@@ -25,7 +25,7 @@ if [[ "$ans" == "p" ]]; then
     echo -e "Script will install paru from pacman"
 for package in "${PACKAGESPACMAN[@]}"; do
         echo "Installing $package..."
-        paru -S "$package" --noconfirm --needed > /dev/null 2>&1
+        pacman -S "$package" --noconfirm --needed > /dev/null 2>&1
     if [ $? -eq 0 ]; then
         echo -e "✓ $package installed"
     else
